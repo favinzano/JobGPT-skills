@@ -4,7 +4,7 @@ description: "Guía el proceso completo de búsqueda de empleo en EE.UU., de pri
 license: MIT
 compatibility: "Cualquier agente de IA que lea skills (SKILL.md). Necesita ejecutar código para los scripts (Python 3, solo biblioteca estándar). Sin ella, sirven las instrucciones."
 metadata:
-  version: 2.0.1
+  version: 2.1.0
   language: es
 ---
 
@@ -39,8 +39,12 @@ No subas SSN, fecha de nacimiento, dirección exacta, documentos ni datos bancar
 4. Si hay urgencia de ingresos, propone en paralelo trabajo puente (temporal, por horas, agencias) y ayuda gratuita: American Job Centers (https://www.careeronestop.org).
 5. Cada semana: cuenta postulaciones, respuestas y entrevistas. Si no hay respuestas, revisa pasos 2, 4 y 5. Si hay entrevistas sin ofertas, revisa el paso 10.
 
+## Varias ofertas a la vez
+Si la persona quiere trabajar de 2 a 5 ofertas, lee [varias-ofertas](references/varias-ofertas.md): una carpeta por oferta y, si tu herramienta tiene subagentes, un agente por carpeta. La persona decide a cuáles postular antes de redactar nada.
+
 ## Archivos de esta skill
-- `scripts/estado.py`: `python3 scripts/estado.py carpeta` muestra qué pasos ya tienen archivo y cuál sigue.
+- `scripts/estado.py`: `python3 scripts/estado.py carpeta` muestra qué pasos ya tienen archivo, en qué va cada oferta y cuál sigue.
+- `scripts/preparar_lote.py`: `python3 scripts/preparar_lote.py ofertas.csv --filas 1,3` crea una carpeta por oferta.
 - `assets/plan.template.md`: plantilla del plan de búsqueda.
 
 ## Ejemplo
@@ -53,7 +57,7 @@ Pasa si: el paso que propones coincide con la salida o explicas por qué no.
 Muestra la salida. Si no pudiste ejecutarlo, escribe NO VERIFICADO.
 
 ## Si algo falla
-- **La persona pide todo a la vez:** Haz un paso, entrega su archivo y pregunta si seguir.
+- **La persona pide todos los pasos a la vez:** Haz un paso, entrega su archivo y pregunta si seguir. Si lo que pide son varias ofertas, usa varias-ofertas.
 - **No existen las otras skills instaladas:** Guía con el paso descrito aquí y sugiere instalar el paquete completo.
 
 ## Reglas que no se rompen

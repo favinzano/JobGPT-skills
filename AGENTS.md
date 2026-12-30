@@ -17,5 +17,7 @@ Al terminar, comprueba que quedaron las 14 skills, dile a la persona dónde qued
 
 Si no puedes ejecutar comandos ni guardar archivos, dile que use https://raw.githubusercontent.com/favinzano/JobGPT-skills/main/prompts/para-pegar.md.
 
+Las opciones 2 a 6 instalan solo las skills. Los agentes de `agents/` están hechos para el plugin de Claude Code: no los copies a otra herramienta.
+
 ## Si vas a modificar este repositorio
 Sigue `CLAUDE.md` (las reglas sirven para cualquier agente).

@@ -4,7 +4,7 @@ description: "Compara ofertas de trabajo (compensación total, riesgos, señales
 license: MIT
 compatibility: "Cualquier agente de IA que lea skills (SKILL.md). Necesita ejecutar código para los scripts (Python 3, solo biblioteca estándar). Sin ella, sirven las instrucciones."
 metadata:
-  version: 2.0.1
+  version: 2.1.0
   language: es
 ---
 

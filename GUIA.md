@@ -12,7 +12,7 @@ Fuente: [The Complete Guide to Building Skills for Claude](https://resources.ant
 | cv-ats | ok | 306 | 76 | 2 | 1 | 11 | sí | cumple |
 | direccion-y-mercado | ok | 296 | 49 | 1 | 1 | 1 | sí | cumple |
 | entrevistas | ok | 295 | 63 | 1 | 1 | 5 | sí | cumple |
-| jobgpt | ok | 319 | 66 | 1 | 1 | 0 | sí | cumple |
+| jobgpt | ok | 319 | 70 | 2 | 1 | 1 | sí | cumple |
 | linkedin | ok | 283 | 52 | 1 | 1 | 3 | sí | cumple |
 | ofertas-y-negociacion | ok | 271 | 59 | 1 | 1 | 4 | sí | cumple |
 | perfil-maestro | ok | 285 | 53 | 1 | 1 | 2 | sí | cumple |
@@ -30,12 +30,14 @@ Fuente: [The Complete Guide to Building Skills for Claude](https://resources.ant
 ## Pruebas (capítulo 3 de la guía)
 | Prueba | Resultado |
 |---|---|
-| Un test por control, con un solo defecto, y casos correctos (`tests/run_tests.py`) | 572 de 572 |
-| Cada control de `check_ats.py` y los principales de los demás scripts se anulan en una copia y su test debe fallar (`tests/anular_controles.py`). Las listas (países, estafas, español) no tienen un test por palabra | 237 de 237 |
+| Un test por control, con un solo defecto, y casos correctos (`tests/run_tests.py`) | 600 de 600 |
+| Cada control de `check_ats.py` y los principales de los demás scripts se anulan en una copia y su test debe fallar (`tests/anular_controles.py`). Las listas (países, estafas, español) no tienen un test por palabra | 253 de 253 |
 | Recogida de vacantes contra APIs públicas reales (Greenhouse, Lever, Ashby, SmartRecruiters, Remotive), 29 dic 2026, perfil ficticio | 1327 avisos leídos, 3 coincidencias con enlace que responde. SmartRecruiters probado aparte (lee solo los primeros 100 avisos por empresa y sin descripción). USAJOBS **no probado** en vivo |
 | Activación (consultas en `tests/activacion.md`) | **No verificada**: no hay un registro que permita repetirla |
 | Activación dentro de Claude | **No probada** |
 | Flujo completo en una conversación de Claude | **No probado** |
+| Plugin con agentes (`claude plugin validate .`, Claude Code 2.1.358) | Pasa con avisos; reconoce las 14 skills y los 4 agentes |
+| Agentes trabajando en una sesión real de Claude Code | **No probado** |
 | Comparación con y sin skills (rendimiento) | **No hecha** |
 
 ## Recomendaciones de Boris Cherny y de Claude Code
@@ -46,7 +48,8 @@ Fuentes: guía del 23 de diciembre sobre su hilo (el hilo en X no se pudo volver
 | Darle a Claude una comprobación que pueda correr | Aplicada | sección "Verificación" en las 14 skills (comando y criterio); en 3 (jobgpt, seguimiento, aceptar) la salida orienta más de lo que aprueba o rechaza |
 | Exigir evidencia, no "listo" | Aplicada | la salida del comando o NO VERIFICADO |
 | Comprobación obligatoria con hook Stop | Aplicada, sin probar en Claude Code | `claude-code/.claude/hooks/` |
-| Revisor con contexto limpio | Aplicada, sin probar en Claude Code | `claude-code/.claude/agents/revisor.md` |
+| Revisor con contexto limpio | Aplicada, sin probar en Claude Code | `agents/revisor.md` y su copia en `claude-code/.claude/agents/` |
+| Repartir trabajo entre subagentes | Aplicada, sin probar en Claude Code | `agents/` y `skills/jobgpt/references/varias-ofertas.md` |
 | Skill de verificación manual (`disable-model-invocation`) | Aplicada solo en Claude Code; claude.ai rechaza ese campo al subir | `claude-code/.claude/skills/verificar-entrega` |
 | Plan primero | Aplicada | regla 0 de cada skill; `claude-code/LEEME.md` |
 | Instrucciones cortas; CLAUDE.md breve | Aplicada | dos CLAUDE.md cortos; créditos movidos a metadata; detalle en references |

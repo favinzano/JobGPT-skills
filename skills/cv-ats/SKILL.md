@@ -4,7 +4,7 @@ description: "Escribe o adapta un resume en inglés de EE.UU. con formato ATS, l
 license: MIT
 compatibility: "Cualquier agente de IA que lea skills (SKILL.md). Necesita ejecutar código para los scripts (Python 3, solo biblioteca estándar; revisar un PDF pide además el paquete opcional pypdf). Sin ella, sirven las instrucciones."
 metadata:
-  version: 2.0.1
+  version: 2.1.0
   language: es
 ---
 

@@ -1,4 +1,4 @@
-# JobGPT Skills 2.0
+# JobGPT Skills 2.1
 
 Búsqueda de empleo en EE.UU. de punta a punta, para cualquier profesión. **Te guía en español y escribe en inglés lo que lee el empleador** (resume, cover letter, LinkedIn, correos).
 
@@ -39,6 +39,16 @@ npx -y skills@1.13.1 add favinzano/JobGPT-skills -g -y --skill "*" -a cursor
 ### Sin terminal
 - **Claude (web o app de escritorio):** activa "Code execution and file creation" en Settings > Capabilities. Luego Customize > Plugins > Add > Add marketplace > "Add from a repository", escribe `favinzano/JobGPT-skills` y agrega el plugin. [Ayuda oficial](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). Como alternativa, sube [`dist/jobgpt-skills.zip`](dist/jobgpt-skills.zip) sin descomprimir, o una por una las de [`dist/skills/`](dist/skills).
 - **Otros chats y teléfono:** pega [`prompts/para-pegar.md`](prompts/para-pegar.md), que trae el recorrido completo (no genera ni verifica archivos).
+
+### Varias ofertas a la vez (agentes)
+Con el plugin instalado en Claude Code, `jobgpt` puede repartir de 2 a 5 ofertas entre cuatro agentes: `buscador`, `analista`, `redactor` y `revisor`. Cada oferta tiene su carpeta en `postulaciones/`. Escribe: **"Usa jobgpt: analiza estas ofertas a la vez."**
+
+- **Tú decides dos veces:** a cuáles postular, antes de que se redacte nada, y qué se envía. Los agentes no postulan ni envían.
+- Gasta más que ir una por una; con una sola oferta no conviene.
+- Sin agentes (otra herramienta, o las skills instaladas sueltas), se usan las mismas carpetas, una oferta tras otra.
+- Los agentes **no se han probado en una sesión real de Claude Code**. Los scripts, las rutas y la carga del plugin sí. El zip de `dist/` no los incluye.
+
+Cómo se reparte el trabajo: [varias-ofertas.md](skills/jobgpt/references/varias-ofertas.md).
 
 ### Extras opcionales, solo Claude Code
 La carpeta [`claude-code/`](claude-code/LEEME.md) agrega una revisión automática y un segundo revisor, aún sin probar dentro de Claude Code. No hacen falta para usar las skills.

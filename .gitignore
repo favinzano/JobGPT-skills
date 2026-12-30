@@ -22,5 +22,10 @@ referencias.csv
 verificacion.txt
 *.docx
 *.pdf
+postulaciones/
+ofertas-nuevas.csv
+aviso.txt
+decision.md
+revision.md
 !ejemplo/**
 !skills/**/assets/**

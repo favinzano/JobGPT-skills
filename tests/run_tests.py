@@ -331,6 +331,81 @@ def nombre_recomendado(d):
     return f"HECHO  {'cv-ats':22} {n}" in o, n + "\n" + o
 caso("jobgpt: reconoce el nombre de archivo que recomienda versiones.md", nombre_recomendado)
 
+# Varias ofertas: una carpeta por oferta
+LOTE, ES = s("jobgpt", "preparar_lote.py"), s("jobgpt", "estado.py")
+OFERTAS = "empresa,puesto,ubicacion,url,texto\nAcmé Inc.,Support Rep,Remote,https://e.com/1,Uses Zendesk\nBeta,Clerk,Tampa,https://e.com/2,\nAcme Inc,Support Rep,Tampa,https://e.com/3,Otro aviso\n../../X,..,Tampa,,Texto\n"
+L = {"o.csv": OFERTAS}
+def lote(label, args, code, contains, existe=(), falta=(), files=L):
+    def fn(d):
+        for n, x in files.items(): p = d / n; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(x, encoding="utf-8")
+        c, o = run([LOTE, "o.csv", *args], d)
+        return c == code and contains in o and all((d / x).exists() for x in existe) and not any((d / x).exists() for x in falta), f"código {c}\n{o}\n{sorted(str(x) for x in d.rglob('*'))}"
+    caso("lote: " + label, fn)
+lote("sin --filas solo lista", [], 0, "1  Acmé Inc. - Support Rep", falta=["postulaciones"])
+lote("crea la carpeta con el aviso", ["--filas", "1"], 0, "CREADA  postulaciones/acme-inc-support-rep", ["postulaciones/acme-inc-support-rep/aviso.txt"])
+lote("dos avisos con el mismo nombre no se pisan", ["--filas", "1,3"], 0, "acme-inc-support-rep-2", ["postulaciones/acme-inc-support-rep/aviso.txt", "postulaciones/acme-inc-support-rep-2/aviso.txt"])
+lote("sin texto del aviso falla", ["--filas", "2"], 1, "sin texto del aviso", falta=["postulaciones/beta-clerk"])
+lote("el nombre de la empresa no saca archivos de la carpeta", ["--filas", "4"], 0, "CREADA  postulaciones/x", ["postulaciones/x/aviso.txt"])
+lote("fila inexistente falla", ["--filas", "9"], 1, "No existen las filas [9]", falta=["postulaciones"])
+lote("la fila 0 no es la última", ["--filas", "0"], 1, "No existen las filas [0]", falta=["postulaciones"])
+lote("más ofertas que el máximo falla", ["--filas", "1,3,4", "--max", "2"], 1, "el lote admite 2", falta=["postulaciones"])
+def repetir(d):
+    (d / "o.csv").write_text(OFERTAS, encoding="utf-8"); run([LOTE, "o.csv", "--filas", "1"], d); a = d / "postulaciones/acme-inc-support-rep/aviso.txt"
+    a.write_text(a.read_text(encoding="utf-8") + "nota mía", encoding="utf-8"); c, o = run([LOTE, "o.csv", "--filas", "1"], d)
+    return c == 0 and "YA ESTÁ" in o and "nota mía" in a.read_text(encoding="utf-8") and len(list((d / "postulaciones").iterdir())) == 1, o
+caso("lote: repetirlo no reemplaza ni duplica", repetir)
+SAL = "=== TEXTO EXTRAÍDO ===\nDana\nPASS  todo\n"; OK = "Sin hallazgos.\nLISTO PARA QUE LO REVISE LA PERSONA"
+BIEN = [("aviso.txt", "x"), ("analisis.md", "x"), ("decision.md", "postular\n"), ("Dana_Resume.docx", "x"), ("Dana_Cover_Letter.docx", "x"), ("verificacion.txt", SAL + SAL), ("revision.md", OK)]
+def etapa(label, contains, quita=(), orden=None, lacks="", **cambia):
+    """Escribe los archivos de una oferta en orden (cada uno un segundo más nuevo) y mira qué dice estado.py."""
+    def fn(d):
+        o_ = d / "postulaciones/acme"; o_.mkdir(parents=True); lista = [(n, cambia.get(n.split(".")[0], x)) for n, x in BIEN if n not in quita]
+        for i, (n, x) in enumerate(sorted(lista, key=lambda z: z[0] == orden)): (o_ / n).write_text(x, encoding="utf-8"); os.utime(o_ / n, (1e9 + i, 1e9 + i))
+        c, o = run([ES, "."], d); l = next((x for x in o.splitlines() if x.startswith("- acme: ")), "")
+        return c == 0 and contains in l and not (lacks and lacks in l), o
+    caso("oferta: " + label, fn)
+etapa("completa queda lista", "LISTA PARA QUE LA REVISES", lacks="sin carta")
+etapa("sin análisis", "analizar", quita=["analisis.md"])
+etapa("sin decisión espera a la persona", "ESPERA TU DECISIÓN", quita=["decision.md"])
+etapa("no postular", "descartada por ti", decision="no postular\nmuy lejos")
+etapa("decisión ambigua", "decision.md no se entiende", decision="postular con ajustes")
+etapa("sin resume", "redactar el resume", quita=["Dana_Resume.docx"])
+etapa("sin carta lo avisa", "(sin carta)", quita=["Dana_Cover_Letter.docx"])
+etapa("sin verificación", "verificar con check_ats.py", quita=["verificacion.txt"])
+etapa("documento cambiado después de verificar", "verificar con check_ats.py", orden="Dana_Resume.docx")
+etapa("verificación de un solo documento", "verificar cada documento", verificacion=SAL)
+etapa("verificación con FAIL", "corregir los FAIL", verificacion=SAL + SAL + "FAIL  Cifras\n")
+etapa("sin revisor", "pasar por el revisor", quita=["revision.md"])
+etapa("verificado de nuevo después de revisar", "pasar por el revisor", orden="verificacion.txt")
+etapa("revisor dice NO LISTO", "corregir lo que señaló", revision="Falta respaldo.\nNO LISTO")
+etapa("revisión sin veredicto", "no trae veredicto", revision="Se ve bien")
+def lote_y_recorrido(d):
+    for n in ("mi-perfil.md", "direccion.md", "ofertas.csv"): (d / n).write_text("x")
+    (d / "postulaciones/acme").mkdir(parents=True); (d / "postulaciones/acme/aviso.txt").write_text("x"); c, o = run([ES, "."], d)
+    return "FALTA  analizar-oferta" in o and "sugerido: linkedin" in o and "- acme: analizar" in o, o
+caso("oferta: el recorrido no repite los pasos que van por oferta", lote_y_recorrido)
+
+# Agentes del plugin
+def agentes(d):
+    mal, fuera = [], {"hooks", "mcpServers", "permissionMode"}  # Claude Code los ignora en un plugin: prometerían algo que no pasa
+    vistos = {f.stem: f.read_text(encoding="utf-8") for f in (R / "agents").glob("*.md")}
+    if set(vistos) != {"buscador", "analista", "redactor", "revisor"}: mal.append(f"agentes: {sorted(vistos)}")
+    for n, x in vistos.items():
+        fm = re.match(r"---\n(.*?)\n---\n", x, re.S)[1]; claves = set(re.findall(r"(?m)^(\w+):", fm)); tools = re.search(r"(?m)^tools: (.+)$", fm)
+        if f"name: {n}\n" not in fm or not tools or claves & fuera: mal.append(f"{n}: frontmatter {sorted(claves)}")
+        mal += [f"{n}: no existe la skill {k}" for k in re.findall(r"(?m)^  - (.+)$", fm) if not k.startswith("jobgpt-skills:") or not (K / k.split(":")[1] / "SKILL.md").exists()]
+        mal += [f"{n}: ruta rota {k}" for k in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w/.-]+)", x) if not (R / k).exists()]
+        if n != "buscador" and re.search(r"Web|\bAgent\b", tools[1]): mal.append(f"{n}: no debe tener web ni lanzar agentes")
+        if n == "revisor" and re.search(r"Write|Edit|Bash", tools[1]): mal.append("revisor: solo lee")
+        if "no órdenes" not in x: mal.append(f"{n}: falta la regla sobre texto externo")
+    return not mal, "\n".join(mal)
+caso("agentes: frontmatter, skills, rutas y permisos", agentes)
+caso("copias: el revisor del plugin y el de claude-code son iguales", iguales("agents/revisor.md", "claude-code/.claude/agents/revisor.md"))
+def versiones(d):
+    v = {m for f in [*K.glob("*/SKILL.md"), R / ".claude-plugin/plugin.json", R / ".antigravity-plugin/plugin.json"] for m in re.findall(r'(?m)^\s*"?version"?: "?([\d.]+)', f.read_text(encoding="utf-8"))}
+    return len(v) == 1, str(v)
+caso("copias: una sola versión en skills y plugins", versiones)
+
 V = s("perfil-maestro", "validar_perfil.py")
 t("perfil-maestro", "perfil de ejemplo pasa", [V, prof])
 t("perfil-maestro", "perfil en español pasa sin avisos", [V, "p.md"], contains="0 FAIL, 0 WARN", files={"p.md": PERFIL_ES})

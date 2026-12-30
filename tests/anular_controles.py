@@ -10,6 +10,7 @@ FI, RE = "skills/buscar-vacantes/scripts/filtrar_ofertas.py", "skills/buscar-vac
 LI, HK = "skills/linkedin/scripts/revisar_linkedin.py", "claude-code/.claude/hooks/verificar_docx.py"
 ME, PF = "skills/contactos-y-correos/scripts/revisar_mensaje.py", "skills/perfil-maestro/scripts/validar_perfil.py"
 HI, PE = "skills/entrevistas/scripts/revisar_historias.py", "skills/seguimiento/scripts/pendientes.py"
+ES, PL = "skills/jobgpt/scripts/estado.py", "skills/jobgpt/scripts/preparar_lote.py"
 def etiquetas():
     """Todos los check(...) de check_ats.py, leídos del código: un control nuevo sin test también se detecta."""
     out = []
@@ -202,6 +203,22 @@ M += [
  ("hook: subcarpetas", HK, 'root.rglob("*")', 'root.glob("*")', "revisa subcarpetas"),
  ("hook: nombre distinto", HK, "        avisos.append(f\"No revisado", "        str(f\"No revisado", "nombre distinto"),
  ("hook: sin perfil", HK, "if not perfil.exists(): avisos", "if False: avisos", "falta mi-perfil.md"),
+ ("lote: nombre repetido", PL, "if not f.exists():", "if True:", "no se pisan"),
+ ("lote: no reemplaza", PL, "if not f.exists():", "if True:", "no reemplaza"),
+ ("lote: sin texto", PL, "if not campo(r, \"texto\"): print(f\"FALTA", "if False: print(f\"FALTA", "sin texto del aviso"),
+ ("lote: fila 0", PL, "not 1 <= n <= len(filas)", "n > len(filas)", "la fila 0"),
+ ("lote: máximo", PL, "len(nums) > a.max", "False", "que el máximo"),
+ ("oferta: decisión", ES, 'if not (d / "decision.md").exists()', "if False", "espera a la persona"),
+ ("oferta: decisión exacta", ES, 'if decision != ["postular"]', "if False", "decisión ambigua"),
+ ("oferta: documento cambiado", ES, "any(x.stat().st_mtime > ver.stat().st_mtime for x in docs(d))", "False", "documento cambiado"),
+ ("oferta: todos los documentos", ES, "< len(docs(d))", "< 0", "un solo documento"),
+ ("oferta: FAIL", ES, 'if re.search(r"(?m)^FAIL', 'if False and re.search(r"(?m)^FAIL', "con FAIL"),
+ ("oferta: revisión vieja", ES, "ver.stat().st_mtime > rev.stat().st_mtime", "False", "después de revisar"),
+ ("oferta: NO LISTO", ES, 'if "NO LISTO" in leer(rev)', "if False", "NO LISTO"),
+ ("oferta: veredicto", ES, 'if "LISTO PARA QUE LO REVISE LA PERSONA" not in leer(rev)', "if False", "sin veredicto"),
+ ("agentes: revisor solo lee", "agents/revisor.md", "tools: Read, Grep, Glob", "tools: Read, Write, Grep, Glob", "agentes: frontmatter"),
+ ("agentes: redactor sin web", "agents/redactor.md", "Glob, Grep", "Glob, Grep, WebFetch", "agentes: frontmatter"),
+ ("agentes: skill inexistente", "agents/analista.md", "jobgpt-skills:analizar-oferta", "jobgpt-skills:analizar", "agentes: frontmatter"),
  ("validador: YAML", V, 'if not bien: err', "if False: err", "YAML inválido"),
  ("validador: clave", V, "not sub and k not in PERMITIDAS", "False", "validar_skills: clave no permitida"),
  ("validador: imports", V, "    p += imports(d)", "", "import de otra carpeta"),
@@ -215,7 +232,7 @@ M += [
 ]
 def go(i):
     nombre, f, a, b, solo = M[i]; d = T / str(i)
-    for x in ("skills", "tests", "ejemplo", "claude-code", "prompts", "dist", "zips", ".claude-plugin"): 
+    for x in ("skills", "tests", "ejemplo", "claude-code", "prompts", "dist", "zips", ".claude-plugin", ".antigravity-plugin", "agents"): 
         if x == "tests" or f.startswith(x + "/"): shutil.copytree(R / x, d / x, ignore=shutil.ignore_patterns("__pycache__"))
         else: d.mkdir(exist_ok=True); (d / x).symlink_to(R / x)  # lo que no cambia se enlaza: más rápido
     for x in ("ATS.md", "GUIA.md", "LICENSE"): shutil.copy(R / x, d / x)
