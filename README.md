@@ -46,7 +46,7 @@ Con el plugin instalado en Claude Code, `jobgpt` puede repartir de 2 a 5 ofertas
 - **Tú decides dos veces:** a cuáles postular, antes de que se redacte nada, y qué se envía. Los agentes no postulan ni envían.
 - Gasta más que ir una por una; con una sola oferta no conviene.
 - Sin agentes (otra herramienta, o las skills instaladas sueltas), se usan las mismas carpetas, una oferta tras otra.
-- Los agentes **no se han probado en una sesión real de Claude Code**. Los scripts, las rutas y la carga del plugin sí. El zip de `dist/` no los incluye.
+- Probados una vez en una sesión real de Claude Code, con datos ficticios: `analista`, `redactor` y `revisor`. `buscador` aún no. El zip de `dist/` no los incluye.
 
 Cómo se reparte el trabajo: [varias-ofertas.md](skills/jobgpt/references/varias-ofertas.md).
 

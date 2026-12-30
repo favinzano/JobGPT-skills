@@ -6,7 +6,9 @@ import argparse, csv, pathlib, re, sys, unicodedata
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 def slug(x):
     x = unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", x).strip("-")[:60].strip("-") or "oferta"
+    x = re.sub(r"[^a-z0-9]+", "-", x).strip("-")
+    if len(x) > 60: x = x[:61].rsplit("-", 1)[0][:60]  # sin cortar una palabra a la mitad
+    return x or "oferta"
 def campo(r, k): return " ".join((r.get(k) or "").split())
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

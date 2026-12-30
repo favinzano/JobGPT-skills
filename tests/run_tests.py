@@ -390,6 +390,25 @@ def perfil_y_verificacion(segundos, contains):
     return fn
 caso("oferta: perfil cambiado después de verificar", perfil_y_verificacion(5, "mi-perfil.md cambió después de la verificación"))
 caso("oferta: perfil anterior a la verificación queda lista", perfil_y_verificacion(-5, "LISTA"))
+AVISO = "Empresa: Acmé Inc.\nPuesto: Support Rep\nLugar: Remote\nEnlace: https://e.com/1\n\nEmpresa: Otra\nTexto\n"
+def en_registro(label, fila, contains, aviso=AVISO):
+    def fn(d):
+        o_ = d / "postulaciones/acme"; o_.mkdir(parents=True)
+        for i, (n, x) in enumerate(BIEN): (o_ / n).write_text(aviso if n == "aviso.txt" else x, encoding="utf-8"); os.utime(o_ / n, (1e9 + i, 1e9 + i))
+        (d / "candidaturas.csv").write_text("empresa,puesto,enlace,estado\n" + fila + "\n", encoding="utf-8-sig")
+        c, o = run([ES, "."], d); return c == 0 and any(l.startswith("- acme: " + contains) for l in o.splitlines()), o
+    caso("registro: " + label, fn)
+en_registro("enviada, mismo enlace", "Acme,Rep,https://e.com/1/,enviada", "ENVIADA según candidaturas.csv")
+en_registro("enviada, sin enlace, misma empresa y puesto", "acmé inc,Support Rep,,Enviada", "ENVIADA según")
+en_registro("otro aviso de la misma empresa y puesto", "Acmé Inc.,Support Rep,https://e.com/2,enviada", "LISTA PARA")
+en_registro("guardada no es enviada", "Acmé Inc.,Support Rep,https://e.com/1,guardada", "LISTA PARA")
+en_registro("vale la última fila", "A,B,https://e.com/1,enviada\nA,B,https://e.com/1,entrevista", "ENTREVISTA según")
+en_registro("una fila vacía no coincide con un aviso sin datos", ",,,enviada", "LISTA PARA", aviso="texto suelto")
+def nombre_largo(d):
+    (d / "o.csv").write_text("empresa,puesto,url,texto\nHarborlight Software (ficticia),Bilingual Customer Support Specialist,u,x\n" + "a" * 80 + ",B,v,x\n", encoding="utf-8")
+    run([LOTE, "o.csv", "--filas", "1,2"], d); n = sorted(x.name for x in (d / "postulaciones").iterdir())
+    return n == ["a" * 60, "harborlight-software-ficticia-bilingual-customer-support"], str(n)
+caso("lote: un nombre largo no corta palabras", nombre_largo)
 def lote_y_recorrido(d):
     for n in ("mi-perfil.md", "direccion.md", "ofertas.csv"): (d / n).write_text("x")
     (d / "postulaciones/acme").mkdir(parents=True); (d / "postulaciones/acme/aviso.txt").write_text("x"); c, o = run([ES, "."], d)

@@ -19,11 +19,11 @@ En Claude Code, con el plugin instalado, se llaman `jobgpt-skills:buscador`, `jo
 3. `python3 scripts/preparar_lote.py ofertas.csv` numera las ofertas. Acuerda con la persona cuáles analizar (máximo 5) y crea las carpetas con `--filas 1,3,4`.
 4. Lanza un `analista` por carpeta, en paralelo.
 5. **Alto: decide la persona.** Muestra una tabla con decisión sugerida, motivos y brechas de cada oferta. Guarda su respuesta en `decision.md` de cada carpeta: la primera línea es `postular` o `no postular`. Nunca lo escribas por tu cuenta.
-6. Junta los datos que faltan de todas las ofertas y pregúntalos una sola vez. Lo que confirme va a `mi-perfil.md`, antes de redactar.
+6. Junta los datos que faltan de todas las ofertas y pregúntalos una sola vez. **Espera su respuesta antes de lanzar al `redactor`**: puede contestar o decirte que sigas sin esos datos. Aprobar una oferta no es contestar las preguntas. Lo que confirme va a `mi-perfil.md`, antes de redactar; así no se escribe dos veces.
 7. Lanza un `redactor` por oferta con `postular`, en paralelo.
 8. Lanza un `revisor` por oferta. Guarda su respuesta completa, sin suavizarla, en `revision.md`. Si dice NO LISTO, devuelve la lista al `redactor` y repite. Tras dos vueltas sin resolverse, para y pregúntale a la persona.
 9. `python3 scripts/estado.py .` dice en qué va cada oferta. Entrega solo las que salgan LISTA. Si `mi-perfil.md` cambia después de verificar, vuelve a verificar y a revisar cada oferta.
-10. **La persona revisa y envía.** Cuando diga que envió, actualiza `candidaturas.csv` (`seguimiento`).
+10. **La persona revisa y envía.** Cuando diga que envió, actualiza `candidaturas.csv` (`seguimiento`), con el mismo enlace que `aviso.txt`: así `estado.py` la muestra como enviada.
 
 ## Qué decirle a cada agente
 No ven esta conversación. Dales siempre: la ruta completa de la carpeta de la oferta, la de `mi-perfil.md`, y qué debe devolver. No les cuentes tu opinión al `revisor`.
