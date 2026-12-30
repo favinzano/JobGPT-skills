@@ -30,14 +30,14 @@ Fuente: [The Complete Guide to Building Skills for Claude](https://resources.ant
 ## Pruebas (capítulo 3 de la guía)
 | Prueba | Resultado |
 |---|---|
-| Un test por control, con un solo defecto, y casos correctos (`tests/run_tests.py`) | 609 de 609 |
-| Cada control de `check_ats.py` y los principales de los demás scripts se anulan en una copia y su test debe fallar (`tests/anular_controles.py`). Las listas (países, estafas, español) no tienen un test por palabra | 260 de 260 |
+| Un test por control, con un solo defecto, y casos correctos (`tests/run_tests.py`) | 618 de 618 |
+| Cada control de `check_ats.py` y los principales de los demás scripts se anulan en una copia y su test debe fallar (`tests/anular_controles.py`). Las listas (países, estafas, español) no tienen un test por palabra | 263 de 263 |
 | Recogida de vacantes contra APIs públicas reales (Greenhouse, Lever, Ashby, SmartRecruiters, Remotive), 29 dic 2026, perfil ficticio | 1327 avisos leídos, 3 coincidencias con enlace que responde. SmartRecruiters probado aparte (lee solo los primeros 100 avisos por empresa y sin descripción). USAJOBS **no probado** en vivo |
 | Activación (consultas en `tests/activacion.md`) | **No verificada**: no hay un registro que permita repetirla |
 | Activación dentro de Claude | **No probada** |
 | Flujo completo en una conversación de Claude | **No probado** |
 | Plugin con agentes (`claude plugin validate .`, Claude Code 2.1.358) | Pasa con avisos; reconoce las 14 skills y los 4 agentes |
-| Agentes en una sesión real de Claude Code 2.1.358 (29 dic 2026, perfil y 2 avisos ficticios, modo automático) | `analista` en paralelo, `redactor` y `revisor`: probados una vez; se detuvo para que la persona decidiera. **No probado:** `buscador`, un NO LISTO del revisor y otros modos de permisos |
+| Agentes en una sesión real de Claude Code 2.1.358 (29 dic 2026, perfil y 2 avisos ficticios, modo automático) | `analista` en paralelo, `redactor` y `revisor` funcionaron, y se detuvo para que la persona decidiera. Con una cifra cambiada en el perfil, el `revisor` dijo NO LISTO, el `redactor` la corrigió y la segunda revisión dijo LISTO (un solo caso). El `buscador` se probó con vacantes reales: 15 encontradas en casi 7 minutos, sin tocar `ofertas.csv`. **No probado:** otros modos de permisos |
 | Comparación con y sin skills (rendimiento) | **No hecha** |
 
 ## Recomendaciones de Boris Cherny y de Claude Code

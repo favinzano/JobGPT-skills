@@ -46,12 +46,12 @@ Con el plugin instalado en Claude Code, `jobgpt` puede repartir de 2 a 5 ofertas
 - **Tú decides dos veces:** a cuáles postular, antes de que se redacte nada, y qué se envía. Los agentes no postulan ni envían.
 - Gasta más que ir una por una; con una sola oferta no conviene.
 - Sin agentes (otra herramienta, o las skills instaladas sueltas), se usan las mismas carpetas, una oferta tras otra.
-- Probados una vez en una sesión real de Claude Code, con datos ficticios: `analista`, `redactor` y `revisor`. `buscador` aún no. El zip de `dist/` no los incluye.
+- Probados el 29-12-2026 en Claude Code v2.1.358, en modo automático: `analista`, `redactor` y `revisor` con 2 ofertas ficticias, y `buscador` con vacantes reales. Con otros permisos, Claude Code puede pedirte más aprobaciones. El zip de `dist/` no los incluye.
 
 Cómo se reparte el trabajo: [varias-ofertas.md](skills/jobgpt/references/varias-ofertas.md).
 
 ### Extras opcionales, solo Claude Code
-La carpeta [`claude-code/`](claude-code/LEEME.md) agrega una revisión automática y un segundo revisor, aún sin probar dentro de Claude Code. No hacen falta para usar las skills.
+La carpeta [`claude-code/`](claude-code/LEEME.md) agrega una revisión automática al terminar (hook, aún sin probar dentro de Claude Code) y un segundo revisor, el mismo que trae el plugin. No hacen falta para usar las skills.
 
 ## El recorrido
 1. **Perfil maestro** (`perfil-maestro`)

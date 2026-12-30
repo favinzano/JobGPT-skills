@@ -55,9 +55,13 @@ def repartir(s):
         return f"{usd}{m[2]}{m[5]} {m[3]} {usd}{m[4]}{m[5]}"
     s = re.sub(r"\b(\d\d?):[0-5]\d\b", r"\1", s)
     return re.sub(r"(?i)(?<![\w.,$])(\$\s?)?(\d[\d.,]*)\s?(-|–|to|a)\s?\$?(\d[\d.,]*)(\s?(?:%|k\b|mm?\b|mil\b|percent\b|por ciento\b|million\b|millones\b))", f, s)
+H_ = r"(?:[01]?\d|2[0-3])"; AMPM = r"\s?[ap](?:\.\s?)?m\b\.?"
+HORA = rf"(?i)(?<![\w.,$:/])(?P<h>{H_})(?::(?P<min>[0-5]\d)(?!\d)(?:{AMPM})?|{AMPM}|(?=\s?(?:-|–|—|to|a|until|hasta)\s?{H_}(?::[0-5]\d)?{AMPM}))"
 def cifras(s, perfil=False):
     """{(valor, unidad): texto}. En el perfil, '2.000' y '2,5' se leen también a la manera española."""
     out = {}
+    def hora(m): out[((int(m["h"]) % 12) * 60 + int(m["min"] or 0), "hora")] = m[0].strip(); return " "
+    s = re.sub(HORA, hora, s)  # "9am-6pm" es un horario: no respalda "6 teammates"
     if perfil:  # "2000 huéspedes" en el perfil permite "2,000 guests"
         for y in re.findall(ANIO, s, re.I): out[(float(y), "")] = y
         out.update(numeros_en_palabras(s))  # "tres cajeros" permite "3 cashiers"
@@ -74,6 +78,7 @@ def cifras(s, perfil=False):
             except ValueError: out.setdefault((n, uni), m[0].strip())
             else:
                 if perfil and re.match(r"\s?(?:veces|times)\b", s[m.end():]): out[(round(float(v) * mult, 4), "x")] = m[0].strip()
+                if perfil and not uni and mult == 1 and float(v) in range(24): out.setdefault((int(float(v)) % 12 * 60, "hora"), m[0].strip())  # "turno de 8 a 5" permite "8am to 5pm"
     return out
 def en_palabras(s, perfil):
     return sorted({m[0].lower() for m in PALABRA.finditer(s) if not re.search(r"\d\s*$", s[:m.start()])} - {m[0].lower() for m in PALABRA.finditer(perfil)})

@@ -16,4 +16,4 @@ Solo si usas Claude Code. En claude.ai no hace falta.
 
 Cómo pedir: **Resultado** (qué quieres), **Condiciones** (límites) y **Comprobación** (cómo sabrás que está bien). Si hay decisiones abiertas, pide primero un plan (Shift+Tab).
 
-El hook y el revisor **no se han probado dentro de Claude Code**; el script del hook sí se probó por separado.
+El hook **no se ha probado dentro de Claude Code**; su script sí se probó por separado. El revisor se probó el 29-12-2026 en Claude Code v2.1.358, como agente del plugin.

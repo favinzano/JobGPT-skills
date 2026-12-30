@@ -310,6 +310,15 @@ for x in ("Job ID: 123", "vacancy #987", "job number 2026-US-1187", "Reference N
 for x, c in (("In that job 1500 customers a month relied on me.", "1500"), ("For reference: 4500 tickets were closed.", "4500"), ("I managed 500 Main Street customers.", "500"), ("I served Tampa, FL 98765 customers.", "98765")): cv(f"cifra inventada en la carta: {x}", N, en_carta(x), carta=True, detalle=c)
 cv("carta con cifra inventada", N, lambda d: d["paragraphs"].__setitem__(0, d["paragraphs"][0] + " I served 777 people."), carta=True, detalle="777")
 
+# ---------- cifras: las horas del reloj no son cantidades ----------
+SIN6 = PERFIL.replace("6 desde 2023", "4 desde 2023"); assert SIN6 != PERFIL
+def con(x): return SIN6 + "\nDisponibilidad: " + x + "\n"
+base4 = lambda d: d["experience"][0]["bullets"].__setitem__(slice(None), [b.replace("6 ", "4 ") if "6 " in b else b for b in d["experience"][0]["bullets"]])
+for h in ("lunes a viernes, 9am-6pm ET.", "9 a 6 p.m.", "de 9:00 a 18:00", "hasta las 6 pm"): cv(f"una hora no respalda una cantidad: {h}", "FAIL  Cada cifra aparece en el perfil con la misma unidad: 6", perfil=con(h))
+def horario(en_perfil, en_cv): return dict(mut=lambda d: (base4(d), vin(en_cv)(d)), perfil=con(en_perfil))
+for i, (x, y) in enumerate((("9am-6pm ET", "Available Monday to Friday, 9am-6pm ET."), ("de 9:00 a 18:00", "Available 9 a.m. to 6 p.m."), ("9 a 6", "Available 9am-6pm."), ("9-6 pm", "Available 9:00 AM to 6:00 PM."))): pasa(f"el mismo horario escrito de otra forma {i}", sin="Cada cifra", **horario(x, y))
+cv("un horario distinto al del perfil", "FAIL  Cada cifra aparece en el perfil con la misma unidad: 7am", **horario("9am-6pm ET", "Available from 7am."))
+
 # ---------- check_ats.py: copias y generador ----------
 def iguales(*rutas): return lambda d: (len({(R / r).read_bytes() for r in rutas}) == 1, "las copias difieren: " + ", ".join(rutas))
 caso("copias: check_ats.py idéntico en las tres carpetas", iguales("skills/cv-ats/scripts/check_ats.py", "skills/carta-y-formularios/scripts/check_ats.py", "claude-code/.claude/hooks/check_ats.py"))
