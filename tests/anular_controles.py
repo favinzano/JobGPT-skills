@@ -211,6 +211,8 @@ M += [
  ("oferta: decisión", ES, 'if not (d / "decision.md").exists()', "if False", "espera a la persona"),
  ("oferta: decisión exacta", ES, 'if decision != ["postular"]', "if False", "decisión ambigua"),
  ("oferta: documento cambiado", ES, "any(x.stat().st_mtime > ver.stat().st_mtime for x in docs(d))", "False", "documento cambiado"),
+ ("oferta: perfil cambiado", ES, "if perfil.exists() and perfil.stat().st_mtime > ver.stat().st_mtime", "if False", "perfil cambiado"),
+ ("oferta: perfil anterior", ES, "perfil.stat().st_mtime > ver.stat().st_mtime", "True", "perfil anterior"),
  ("oferta: todos los documentos", ES, "< len(docs(d))", "< 0", "un solo documento"),
  ("oferta: FAIL", ES, 'if re.search(r"(?m)^FAIL', 'if False and re.search(r"(?m)^FAIL', "con FAIL"),
  ("oferta: revisión vieja", ES, "ver.stat().st_mtime > rev.stat().st_mtime", "False", "después de revisar"),

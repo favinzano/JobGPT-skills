@@ -9,7 +9,7 @@ PASOS = [("mi-perfil.md", "perfil-maestro"), ("direccion.md", "direccion-y-merca
 POR_OFERTA = {"analizar-oferta", "cv-ats", "carta-y-formularios"}
 def leer(f): return f.read_text(encoding="utf-8", errors="replace")
 def docs(d): return [x for x in d.glob("*.docx") if not x.name.startswith("~$")]
-def oferta(d):
+def oferta(d, perfil):
     """El siguiente paso de una oferta. Un archivo más viejo que lo que revisa no cuenta."""
     if not (d / "aviso.txt").exists(): return "falta aviso.txt"
     if not (d / "analisis.md").exists(): return "analizar"
@@ -20,6 +20,7 @@ def oferta(d):
     if not list(d.glob("*Resume*.docx")): return "redactar el resume"
     ver, rev = d / "verificacion.txt", d / "revision.md"
     if not ver.exists() or any(x.stat().st_mtime > ver.stat().st_mtime for x in docs(d)): return "verificar con check_ats.py (no hay verificación o es anterior al documento)"
+    if perfil.exists() and perfil.stat().st_mtime > ver.stat().st_mtime: return "verificar otra vez con check_ats.py (mi-perfil.md cambió después de la verificación)"
     if leer(ver).count("=== TEXTO EXTRAÍDO ===") < len(docs(d)): return "verificar cada documento (verificacion.txt no trae la salida de todos)"
     if re.search(r"(?m)^FAIL\b", leer(ver)): return "corregir los FAIL de verificacion.txt"
     if not rev.exists() or ver.stat().st_mtime > rev.stat().st_mtime: return "pasar por el revisor (no hay revisión o es anterior a la verificación)"
@@ -29,7 +30,7 @@ def oferta(d):
 d = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 if not d.is_dir(): sys.exit(f"No existe la carpeta {d}")
 lotes = sorted(x for x in (d / "postulaciones").glob("*") if x.is_dir() and not x.name.startswith("."))
-falta = None
+perfil = d / "mi-perfil.md"; falta = None
 for patron, skill in PASOS:
     hay = sorted(x.name for x in d.glob(patron))
     if skill in POR_OFERTA and not hay: hay = [x.relative_to(d).as_posix() for l in lotes for x in sorted(l.glob(patron))]
@@ -37,6 +38,6 @@ for patron, skill in PASOS:
     if not hay and not falta and not (lotes and skill in POR_OFERTA): falta = skill
 if lotes:
     print("\nPor oferta:")
-    for l in lotes: print(f"- {l.name}: {oferta(l)}")
+    for l in lotes: print(f"- {l.name}: {oferta(l, perfil)}")
 print("\nSiguiente paso sugerido:", falta or ("lo que diga cada oferta de arriba" if lotes else "entrevistas u ofertas-y-negociacion, según lo que haya llegado"))
 print("Esto solo mira archivos; la persona puede saltar al paso que necesite.")

@@ -30,8 +30,8 @@ Fuente: [The Complete Guide to Building Skills for Claude](https://resources.ant
 ## Pruebas (capítulo 3 de la guía)
 | Prueba | Resultado |
 |---|---|
-| Un test por control, con un solo defecto, y casos correctos (`tests/run_tests.py`) | 600 de 600 |
-| Cada control de `check_ats.py` y los principales de los demás scripts se anulan en una copia y su test debe fallar (`tests/anular_controles.py`). Las listas (países, estafas, español) no tienen un test por palabra | 253 de 253 |
+| Un test por control, con un solo defecto, y casos correctos (`tests/run_tests.py`) | 602 de 602 |
+| Cada control de `check_ats.py` y los principales de los demás scripts se anulan en una copia y su test debe fallar (`tests/anular_controles.py`). Las listas (países, estafas, español) no tienen un test por palabra | 255 de 255 |
 | Recogida de vacantes contra APIs públicas reales (Greenhouse, Lever, Ashby, SmartRecruiters, Remotive), 29 dic 2026, perfil ficticio | 1327 avisos leídos, 3 coincidencias con enlace que responde. SmartRecruiters probado aparte (lee solo los primeros 100 avisos por empresa y sin descripción). USAJOBS **no probado** en vivo |
 | Activación (consultas en `tests/activacion.md`) | **No verificada**: no hay un registro que permita repetirla |
 | Activación dentro de Claude | **No probada** |

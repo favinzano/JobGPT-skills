@@ -379,6 +379,17 @@ etapa("sin revisor", "pasar por el revisor", quita=["revision.md"])
 etapa("verificado de nuevo después de revisar", "pasar por el revisor", orden="verificacion.txt")
 etapa("revisor dice NO LISTO", "corregir lo que señaló", revision="Falta respaldo.\nNO LISTO")
 etapa("revisión sin veredicto", "no trae veredicto", revision="Se ve bien")
+def perfil_y_verificacion(segundos, contains):
+    """La oferta está completa y mi-perfil.md se guardó esos segundos después (o antes) de verificacion.txt."""
+    def fn(d):
+        o_ = d / "postulaciones/acme"; o_.mkdir(parents=True)
+        for i, (n, x) in enumerate(BIEN): (o_ / n).write_text(x, encoding="utf-8"); os.utime(o_ / n, (1e9 + i, 1e9 + i))
+        t_ver = (o_ / "verificacion.txt").stat().st_mtime + segundos; (d / "mi-perfil.md").write_text("x"); os.utime(d / "mi-perfil.md", (t_ver, t_ver))
+        c, o = run([ES, "."], d); l = next((x for x in o.splitlines() if x.startswith("- acme: ")), "")
+        return c == 0 and contains in l and ("LISTA" in l) == (contains == "LISTA"), o
+    return fn
+caso("oferta: perfil cambiado después de verificar", perfil_y_verificacion(5, "mi-perfil.md cambió después de la verificación"))
+caso("oferta: perfil anterior a la verificación queda lista", perfil_y_verificacion(-5, "LISTA"))
 def lote_y_recorrido(d):
     for n in ("mi-perfil.md", "direccion.md", "ofertas.csv"): (d / n).write_text("x")
     (d / "postulaciones/acme").mkdir(parents=True); (d / "postulaciones/acme/aviso.txt").write_text("x"); c, o = run([ES, "."], d)

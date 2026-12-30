@@ -22,7 +22,7 @@ En Claude Code, con el plugin instalado, se llaman `jobgpt-skills:buscador`, `jo
 6. Junta los datos que faltan de todas las ofertas y pregúntalos una sola vez. Lo que confirme va a `mi-perfil.md`, antes de redactar.
 7. Lanza un `redactor` por oferta con `postular`, en paralelo.
 8. Lanza un `revisor` por oferta. Guarda su respuesta completa, sin suavizarla, en `revision.md`. Si dice NO LISTO, devuelve la lista al `redactor` y repite. Tras dos vueltas sin resolverse, para y pregúntale a la persona.
-9. `python3 scripts/estado.py .` dice en qué va cada oferta. Entrega solo las que salgan LISTA.
+9. `python3 scripts/estado.py .` dice en qué va cada oferta. Entrega solo las que salgan LISTA. Si `mi-perfil.md` cambia después de verificar, vuelve a verificar y a revisar cada oferta.
 10. **La persona revisa y envía.** Cuando diga que envió, actualiza `candidaturas.csv` (`seguimiento`).
 
 ## Qué decirle a cada agente
