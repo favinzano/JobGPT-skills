@@ -1,0 +1,13 @@
+{
+  "name": "jobgpt-skills",
+  "owner": {
+    "name": "Felipe Avinzano"
+  },
+  "plugins": [
+    {
+      "name": "jobgpt-skills",
+      "source": "./",
+      "description": "Búsqueda de empleo en EE.UU. de punta a punta."
+    }
+  ]
+}

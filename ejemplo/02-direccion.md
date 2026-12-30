@@ -1,0 +1,1 @@
+Directa: Customer Support Specialist. Adyacente: Technical Support Specialist (brecha: troubleshooting de software). Puente: contract customer service. Objetivo elegido: Customer Support Specialist (bilingual), remoto o Tampa.

@@ -1,0 +1,48 @@
+=== TEXTO EXTRAÍDO ===
+Dana Morales
+Tampa, FL | (813) 555-0187 | dana.morales@example.com
+
+January 5, 2027
+Hiring Manager
+Northwind Ledger
+
+Dear Hiring Manager,
+Your posting for a Bilingual Customer Support Specialist asks for someone who can support customers in English and Spanish and keep the knowledge base useful. I am applying because that matches my day-to-day work: I have worked with customers since 2018, and I do it in both languages.
+At Sunbay Home Services, where I have been a Customer Service Representative since March 2021, I resolve about 40 customer contacts a day across phone, email and chat using Zendesk. I also use Salesforce for basic lookups, along with Microsoft Excel and Microsoft 365.
+On the knowledge base side, I wrote 25 articles that our team of 8 now uses to answer common questions. Since 2023 I have trained 6 new representatives as well. Both are the kind of work I would like to keep doing: making clear answers available to customers and to the people who help them.
+Before Sunbay, I was a Front Desk Associate at Palm Court Hotel in Orlando from June 2018 to February 2021. There I handled reservations, payments and guest complaints in English and Spanish.
+I want to be direct about two things. I have not worked for a software company yet, and SQL is something I am still learning, not a skill I can claim today. What I bring is daily experience with customers on three channels, written answers that a team actually uses, and an HDI Customer Service Representative certification from 2024.
+I would welcome a conversation about how your support team works and where I could help first. Thank you for your time and consideration.
+Sincerely,
+Dana Morales
+=== VERIFICACIÓN ===
+PASS  Formato .docx o .pdf
+PASS  Menos de 2.5 MB (límite de lectura de Greenhouse)
+PASS  Sin tablas
+PASS  Sin cuadros de texto
+PASS  Sin imágenes, fotos ni gráficos
+PASS  Una sola columna
+PASS  Nada en encabezado ni pie de página
+PASS  Sin texto oculto o blanco
+PASS  Ningún texto menor de 9 pt
+PASS  Texto seleccionable y extraíble
+PASS  Email en las primeras líneas del cuerpo
+PASS  Teléfono en las primeras líneas del cuerpo
+PASS  Sin letras espaciadas
+PASS  Sin marcadores pendientes
+PASS  Sin líneas en español (lista de palabras; revisa también a ojo)
+PASS  Nombres propios en español (confirma que sean el nombre oficial)
+PASS  Palabras con acentos (confirma que sean nombres propios)
+PASS  Sin SSN, fecha de nacimiento, estado civil ni nacionalidad
+PASS  Datos comparados con el perfil
+PASS  Email, teléfono y LinkedIn iguales a los del perfil
+PASS  Cada fecha con mes aparece en el perfil
+PASS  Mes de cada fecha escrito en el perfil
+PASS  Cada año aparece en el perfil (si es una cifra, confírmala)
+PASS  Cada cifra aparece en el perfil con la misma unidad
+PASS  Cifras escritas en palabras (no se comparan; confírmalas)
+WARN  Nombres y herramientas en el texto que no están en el perfil (confírmalos): Bilingual, Ledger
+PASS  Cover letter de 250 a 350 palabras
+
+0 FAIL, 1 WARN. Esto comprueba formato y coherencia; no garantiza pasar ningún filtro.
+Comparar texto no prueba que un dato sea verdad: un dato falso en el perfil, o una cifra real usada para otra cosa, también pasa. Confirma cada línea con la persona.

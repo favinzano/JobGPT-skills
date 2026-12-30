@@ -1,0 +1,4 @@
+# Una empresa por línea. Pega el enlace de su página de empleo o usa sistema:nombre
+greenhouse:gitlab
+ashby:notion
+lever:palantir

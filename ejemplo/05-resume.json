@@ -1,0 +1,66 @@
+{
+ "name": "Dana Morales",
+ "location": "Tampa, FL",
+ "phone": "(813) 555-0187",
+ "email": "dana.morales@example.com",
+ "links": [
+  "linkedin.com/in/dana-morales-example"
+ ],
+ "summary": "Bilingual (English/Spanish) customer support professional working with customers since 2018. Handles about 40 phone, email and chat contacts a day in Zendesk, writes knowledge base articles and trains new teammates.",
+ "skills": [
+  {
+   "group": "Support",
+   "items": [
+    "Customer support",
+    "Knowledge base writing",
+    "Onboarding new teammates"
+   ]
+  },
+  {
+   "group": "Tools",
+   "items": [
+    "Zendesk",
+    "Salesforce (basic lookups)",
+    "Microsoft Excel",
+    "Microsoft 365"
+   ]
+  },
+  {
+   "group": "Languages",
+   "items": [
+    "English (fluent)",
+    "Spanish (fluent)"
+   ]
+  }
+ ],
+ "experience": [
+  {
+   "title": "Customer Service Representative",
+   "company": "Sunbay Home Services",
+   "location": "Tampa, FL",
+   "start": "Mar 2021",
+   "end": "Present",
+   "bullets": [
+    "Resolve about 40 customer contacts a day across phone, email and chat using Zendesk.",
+    "Wrote 25 knowledge base articles now used by a team of 8 to answer common questions.",
+    "Trained 6 new representatives since 2023."
+   ]
+  },
+  {
+   "title": "Front Desk Associate",
+   "company": "Palm Court Hotel",
+   "location": "Orlando, FL",
+   "start": "Jun 2018",
+   "end": "Feb 2021",
+   "bullets": [
+    "Handled reservations, payments and guest complaints in English and Spanish."
+   ]
+  }
+ ],
+ "education": [
+  "A.A. in Business Administration, Hillsborough Community College, 2018"
+ ],
+ "certifications": [
+  "HDI Customer Service Representative (HDI-CSR), 2024"
+ ]
+}

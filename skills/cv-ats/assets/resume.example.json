@@ -1,0 +1,37 @@
+{
+  "name": "Jordan Rivera",
+  "location": "Orlando, FL",
+  "phone": "(407) 555-0142",
+  "email": "jordan.rivera@example.com",
+  "links": [
+    "linkedin.com/in/jordan-rivera-example"
+  ],
+  "summary": "One to three lines about the target role and the strongest real evidence.",
+  "skills": [
+    {
+      "group": "Tools",
+      "items": [
+        "Excel",
+        "Zendesk"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "title": "Job title",
+      "company": "Company Inc.",
+      "location": "City, ST",
+      "start": "Mar 2022",
+      "end": "Present",
+      "bullets": [
+        "Action, result and how, using only confirmed facts."
+      ]
+    }
+  ],
+  "education": [
+    "Degree, School"
+  ],
+  "certifications": [
+    "Certification, Issuer, Year"
+  ]
+}

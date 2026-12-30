@@ -1,0 +1,1 @@
+**Acceptance:** I'm happy to accept the offer for the Bilingual Customer Support Specialist role, with a start date of [PENDING: date]. 30-60-90: aprender producto y métricas; mejorar 5 artículos; revisar objetivos.

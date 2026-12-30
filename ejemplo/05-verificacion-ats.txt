@@ -1,0 +1,69 @@
+=== TEXTO EXTRAÍDO ===
+Dana Morales
+Tampa, FL | (813) 555-0187 | dana.morales@example.com
+linkedin.com/in/dana-morales-example
+Summary
+Bilingual (English/Spanish) customer support professional working with customers since 2018. Handles about 40 phone, email and chat contacts a day in Zendesk, writes knowledge base articles and trains new teammates.
+Skills
+Support: Customer support, Knowledge base writing, Onboarding new teammates
+Tools: Zendesk, Salesforce (basic lookups), Microsoft Excel, Microsoft 365
+Languages: English (fluent), Spanish (fluent)
+Professional Experience
+Customer Service Representative
+Sunbay Home Services, Tampa, FL | Mar 2021 - Present
+Resolve about 40 customer contacts a day across phone, email and chat using Zendesk.
+Wrote 25 knowledge base articles now used by a team of 8 to answer common questions.
+Trained 6 new representatives since 2023.
+Front Desk Associate
+Palm Court Hotel, Orlando, FL | Jun 2018 - Feb 2021
+Handled reservations, payments and guest complaints in English and Spanish.
+Education
+A.A. in Business Administration, Hillsborough Community College, 2018
+Certifications
+HDI Customer Service Representative (HDI-CSR), 2024
+=== VERIFICACIÓN ===
+PASS  Formato .docx o .pdf
+PASS  Menos de 2.5 MB (límite de lectura de Greenhouse)
+PASS  Sin tablas
+PASS  Sin cuadros de texto
+PASS  Sin imágenes, fotos ni gráficos
+PASS  Una sola columna
+PASS  Nada en encabezado ni pie de página
+PASS  Sin texto oculto o blanco
+PASS  Ningún texto menor de 9 pt
+PASS  Texto seleccionable y extraíble
+PASS  Email en las primeras líneas del cuerpo
+PASS  Teléfono en las primeras líneas del cuerpo
+PASS  Sin letras espaciadas
+PASS  Sin marcadores pendientes
+PASS  Sin líneas en español (lista de palabras; revisa también a ojo)
+PASS  Nombres propios en español (confirma que sean el nombre oficial)
+PASS  Palabras con acentos (confirma que sean nombres propios)
+PASS  Sin SSN, fecha de nacimiento, estado civil ni nacionalidad
+PASS  Encabezado estándar 'Experience'
+PASS  Encabezado estándar 'Education'
+PASS  Encabezado estándar 'Skills'
+PASS  Fechas en un solo formato
+PASS  Largo razonable (máximo 2 páginas)
+PASS  Datos comparados con el perfil
+PASS  Email, teléfono y LinkedIn iguales a los del perfil
+PASS  Empleos del resume con fechas que se puedan comparar
+PASS  Empleos comparables con el perfil
+PASS  Empresa y fechas de cada empleo corresponden al mismo empleo del perfil
+PASS  Nombre de cada empresa completo, como en el perfil
+PASS  Cargo de cada empleo escrito igual en el perfil
+PASS  Lugar de cada empleo escrito igual en el perfil
+PASS  Cada fecha con mes aparece en el perfil
+PASS  Mes de cada fecha escrito en el perfil
+PASS  Cada año aparece en el perfil (si es una cifra, confírmala)
+PASS  Cada cifra aparece en el perfil con la misma unidad
+PASS  Cifras escritas en palabras (no se comparan; confírmalas)
+PASS  Habilidades comparables con el perfil
+PASS  Cada habilidad listada está en '## Skills (English)' del perfil
+PASS  Cada idioma está en el perfil
+PASS  Nivel de cada habilidad igual al del perfil
+PASS  Educación y certificaciones escritas igual en el perfil
+PASS  Nombres y herramientas en el texto que no están en el perfil (confírmalos)
+
+0 FAIL, 0 WARN. Esto comprueba formato y coherencia; no garantiza pasar ningún filtro.
+Comparar texto no prueba que un dato sea verdad: un dato falso en el perfil, o una cifra real usada para otra cosa, también pasa. Confirma cada línea con la persona.

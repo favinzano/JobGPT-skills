@@ -1,0 +1,16 @@
+{
+  "name": "Jordan Rivera",
+  "location": "Orlando, FL",
+  "phone": "(407) 555-0142",
+  "email": "jordan.rivera@example.com",
+  "date": "January 5, 2027",
+  "recipient": [
+    "Hiring Manager",
+    "Company Inc."
+  ],
+  "paragraphs": [
+    "Why this company.",
+    "Two pieces of evidence.",
+    "The ask."
+  ]
+}
