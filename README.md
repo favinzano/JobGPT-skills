@@ -1,24 +1,85 @@
-# JobGPT Skills 2.1
+# JobGPT Skills
 
-Búsqueda de empleo en EE.UU. de punta a punta, para cualquier profesión. **Te guía en español y escribe en inglés lo que lee el empleador** (resume, cover letter, LinkedIn, correos).
+**Tu equipo de IA para conseguir trabajo en Estados Unidos, aunque pienses en español.**
 
-## Instalar
+JobGPT convierte a Claude Code, Codex, Cursor y otros agentes de IA en un equipo de búsqueda de empleo. Son **14 skills y 4 agentes** que encuentran vacantes, te dicen a cuáles vale la pena postular, escriben tu resume y tu cover letter en inglés, te preparan para la entrevista y te ayudan a negociar el sueldo.
 
-### Con cualquier agente
-Pega esta frase en tu agente de programación (Claude Code, Codex, Antigravity, Cursor u otro que pueda ejecutar comandos):
+Tú hablas en español. El empleador recibe inglés de Estados Unidos. Y cada cifra, fecha y empleo de tu resume se compara con tu experiencia real antes de que lo envíes.
 
+Sirve para cualquier profesión. Es gratis y de código abierto; solo necesitas tu propia herramienta de IA.
+
+*In English: 14 agent skills and 4 AI agents for Spanish speakers looking for a job in the US. Guidance in Spanish, ATS-friendly resumes and cover letters in English, every figure checked against your real experience.*
+
+[Instalar](#instálalo) · [Los 4 agentes](#los-4-agentes) · [Las 14 skills](#las-14-skills) · [Ver un ejemplo completo](ejemplo/)
+
+## El problema
+
+Buscar trabajo en otro idioma es hacer dos trabajos a la vez. Tienes la experiencia, pero hay que contarla en inglés, con el formato que leen los sistemas de selección (ATS), y repetirlo para cada vacante.
+
+Si le pides ayuda a un chat de IA, escribe bonito y a veces inventa: un cargo que no tuviste, un porcentaje que nadie midió. Eso te lo preguntan en la entrevista.
+
+JobGPT parte de un perfil con tus datos reales y trabaja solo con eso. Si falta algo, te lo pregunta.
+
+## Qué puedes pedirle
+
+| Tú dices | JobGPT hace |
+|---|---|
+| "Perdí mi trabajo y no sé por dónde empezar" | Mira en qué punto estás y te propone el primer paso |
+| "Búscame vacantes de soporte, remotas o en Tampa" | Lee páginas de empleo de empresas, quita repetidas y marca señales de estafa |
+| "¿Debo aplicar a esta oferta?" | Compara cada requisito con tu experiencia y te da una decisión con motivos |
+| "Analiza estas cinco ofertas a la vez" | Reparte el trabajo entre varios agentes y te trae una tabla comparativa |
+| "Hazme el resume para este puesto" | Crea un `.docx` en inglés, de una columna, y lo verifica |
+| "Tengo entrevista el jueves" | Saca tus historias, hace un simulacro en inglés y te corrige en español |
+| "Me ofrecieron 60 mil, ¿pido más?" | Compara la oferta completa y te da el guion para negociar |
+
+## Los 4 agentes
+
+Cuando tienes varias ofertas, JobGPT forma un equipo. Cada agente tiene una sola tarea, y tú decides dos veces: a cuáles postular y qué se envía.
+
+```mermaid
+flowchart TD
+    A["buscador<br/>encuentra vacantes"] --> B["analista<br/>uno por oferta, en paralelo"]
+    B --> C{"Tú decides<br/>a cuáles postular"}
+    C --> D["redactor<br/>resume y carta en inglés"]
+    D --> E["revisor<br/>busca datos sin respaldo"]
+    E -->|"NO LISTO"| D
+    E -->|"LISTO"| F{"Tú revisas<br/>y envías"}
 ```
-Instala las skills de JobGPT siguiendo estas instrucciones: https://raw.githubusercontent.com/favinzano/JobGPT-skills/main/AGENTS.md
-```
 
-El agente te pedirá permiso según su configuración. Después, abre una conversación nueva y escribe: **"Usa jobgpt: estoy buscando trabajo."** Los scripts de las skills usan Python 3.
+| Agente | Su trabajo |
+|---|---|
+| [`buscador`](agents/buscador.md) | Recoge vacantes de páginas de empleo públicas, sin usar tu nombre en las búsquedas |
+| [`analista`](agents/analista.md) | Mide el encaje de una oferta y te dice qué te falta. Trabajan varios a la vez |
+| [`redactor`](agents/redactor.md) | Escribe el resume y la carta de las ofertas que aprobaste |
+| [`revisor`](agents/revisor.md) | No vio cómo se escribieron los documentos. Los lee desde cero y señala lo que tu perfil no respalda |
 
-### O con el comando de tu herramienta
-**Claude Code** (dentro de Claude Code, un comando a la vez)
+**Lo pusimos a prueba.** Cambiamos una sola cifra en un perfil ficticio, de 6 personas entrenadas a 4, sin avisarle al revisor. La encontró en el resume y en la carta, los devolvió al redactor y solo los aprobó corregidos. Fue un caso, así que tu lectura final sigue siendo necesaria.
+
+Los agentes funcionan con el plugin de Claude Code. En otras herramientas, las skills hacen el mismo recorrido una oferta tras otra. [Cómo se reparte el trabajo](skills/jobgpt/references/varias-ofertas.md).
+
+## Instálalo
+
+**Claude Code** (un comando a la vez)
 ```
 /plugin marketplace add favinzano/JobGPT-skills
 /plugin install jobgpt-skills@jobgpt-skills
 ```
+
+**Cualquier otro agente que ejecute comandos:** pégale esta frase.
+```
+Instala las skills de JobGPT siguiendo estas instrucciones: https://raw.githubusercontent.com/favinzano/JobGPT-skills/main/AGENTS.md
+```
+
+Después abre una conversación nueva y escribe:
+
+```
+Usa jobgpt: estoy buscando trabajo.
+```
+
+Los scripts usan Python 3, sin instalar nada más.
+
+<details>
+<summary><b>Codex, Antigravity, Cursor, Copilot, Gemini CLI y otros</b></summary>
 
 **Codex** (en la terminal)
 ```
@@ -36,54 +97,91 @@ agy plugin install https://github.com/favinzano/JobGPT-skills
 npx -y skills@1.13.1 add favinzano/JobGPT-skills -g -y --skill "*" -a cursor
 ```
 
-### Sin terminal
+</details>
+
+<details>
+<summary><b>Sin terminal: Claude en la web, otros chats o el teléfono</b></summary>
+
 - **Claude (web o app de escritorio):** activa "Code execution and file creation" en Settings > Capabilities. Luego Customize > Plugins > Add > Add marketplace > "Add from a repository", escribe `favinzano/JobGPT-skills` y agrega el plugin. [Ayuda oficial](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). Como alternativa, sube [`dist/jobgpt-skills.zip`](dist/jobgpt-skills.zip) sin descomprimir, o una por una las de [`dist/skills/`](dist/skills).
 - **Otros chats y teléfono:** pega [`prompts/para-pegar.md`](prompts/para-pegar.md), que trae el recorrido completo (no genera ni verifica archivos).
 
-### Varias ofertas a la vez (agentes)
-Con el plugin instalado en Claude Code, `jobgpt` puede repartir de 2 a 5 ofertas entre cuatro agentes: `buscador`, `analista`, `redactor` y `revisor`. Cada oferta tiene su carpeta en `postulaciones/`. Escribe: **"Usa jobgpt: analiza estas ofertas a la vez."**
+</details>
 
-- **Tú decides dos veces:** a cuáles postular, antes de que se redacte nada, y qué se envía. Los agentes no postulan ni envían.
-- Gasta más que ir una por una; con una sola oferta no conviene.
-- Sin agentes (otra herramienta, o las skills instaladas sueltas), se usan las mismas carpetas, una oferta tras otra.
-- Probados el 29-12-2026 en Claude Code v2.1.358, en modo automático: `analista`, `redactor` y `revisor` con 2 ofertas ficticias, y `buscador` con vacantes reales. Con otros permisos, Claude Code puede pedirte más aprobaciones. El zip de `dist/` no los incluye.
+## Las 14 skills
 
-Cómo se reparte el trabajo: [varias-ofertas.md](skills/jobgpt/references/varias-ofertas.md).
+Cubren todo el camino, desde ordenar tu experiencia hasta tus primeros 90 días. Puedes empezar por cualquiera.
 
-### Extras opcionales, solo Claude Code
-La carpeta [`claude-code/`](claude-code/LEEME.md) agrega una revisión automática al terminar (hook, aún sin probar dentro de Claude Code) y un segundo revisor, el mismo que trae el plugin. No hacen falta para usar las skills.
+**Prepárate**
 
-## El recorrido
-1. **Perfil maestro** (`perfil-maestro`)
-2. **Dirección y mercado** (`direccion-y-mercado`)
-3. **Buscar vacantes** (`buscar-vacantes`)
-4. **Analizar la oferta** (`analizar-oferta`)
-5. **Resume ATS en inglés** (`cv-ats`)
-6. **Cover letter y formularios** (`carta-y-formularios`)
-7. **LinkedIn y portafolio** (`linkedin`)
-8. **Contactos, referidos y correos** (`contactos-y-correos`)
-9. **Seguimiento** (`seguimiento`)
-10. **Entrevistas** (`entrevistas`)
-11. **Referencias y background check** (`referencias-y-verificacion`)
-12. **Comparar ofertas y negociar** (`ofertas-y-negociacion`)
-13. **Aceptar, cerrar y empezar** (`aceptar-y-empezar`)
+| Skill | Qué te deja |
+|---|---|
+| [`jobgpt`](skills/jobgpt/SKILL.md) | Tu guía: sabe en qué paso estás y cuál sigue |
+| [`perfil-maestro`](skills/perfil-maestro/SKILL.md) | Tu experiencia y tus logros reales en un solo archivo, la base de todo lo demás |
+| [`direccion-y-mercado`](skills/direccion-y-mercado/SKILL.md) | Qué puestos buscar, cuánto pagan y cómo cambiar de carrera |
+| [`linkedin`](skills/linkedin/SKILL.md) | Headline, About y experiencia en inglés, y casos de portafolio |
 
-La skill `jobgpt` te dice en qué paso estás.
+**Encuentra y decide**
 
-**Vacantes más allá de LinkedIn:** `buscar-vacantes` consulta las APIs públicas de Greenhouse, Lever, Ashby, SmartRecruiters, Remotive y USAJOBS. El script no extrae LinkedIn ni Indeed. Opcional: agrega a mano el conector oficial de Indeed (también sirve en el plan gratis, según la política general de conectores; sin probar). En claude.ai necesita permiso de internet para esos sitios; en el plan gratis se usa la vía manual.
+| Skill | Qué te deja |
+|---|---|
+| [`buscar-vacantes`](skills/buscar-vacantes/SKILL.md) | Vacantes de Greenhouse, Lever, Ashby, SmartRecruiters, Remotive y USAJOBS, con alertas de estafa |
+| [`analizar-oferta`](skills/analizar-oferta/SKILL.md) | Requisitos, brechas y palabras clave, con una decisión: postular o no |
+| [`contactos-y-correos`](skills/contactos-y-correos/SKILL.md) | A quién conoces en cada empresa y el mensaje para pedir un referido |
 
-## Reglas
-La IA tiene instrucción de no inventar, y los scripts comparan el resume, la carta y los textos de LinkedIn con tu perfil. Los mensajes, historias y respuestas de formularios los revisas tú. Comparar texto no garantiza que un dato sea verdad: revisa cada línea antes de enviar. No postula ni envía nada por ti. No subas SSN, fecha de nacimiento, dirección exacta, datos bancarios ni contraseñas; lo que subas lo procesa la empresa de la IA (revisa si usa tus chats para entrenar). El CSV de contactos de LinkedIn tiene datos de otras personas: no lo compartas.
+**Postula**
 
-## Cómo está construida cada skill
-Siguiendo la guía oficial de Anthropic: `SKILL.md` con frontmatter, `scripts/` para lo que debe salir siempre igual, `references/` en las que las necesitan (se leen solo si hacen falta) y `assets/` con plantillas. Cumplimiento skill por skill en [GUIA.md](GUIA.md). Pruebas: `python3 tests/run_tests.py`, `python3 tests/validar_skills.py` y `python3 tests/anular_controles.py`. Tras cambiar una skill, `python3 tests/regenerar.py` rehace los zips y las salidas de `ejemplo/`.
+| Skill | Qué te deja |
+|---|---|
+| [`cv-ats`](skills/cv-ats/SKILL.md) | Resume en inglés, en `.docx`, revisado contra las causas de mala lectura que publican los ATS |
+| [`carta-y-formularios`](skills/carta-y-formularios/SKILL.md) | Cover letter y respuestas de formularios, incluidas las eliminatorias |
+| [`seguimiento`](skills/seguimiento/SKILL.md) | Qué enviaste, quién respondió y qué toca hoy |
 
-`zips/empezar.zip` es una copia exacta de `dist/jobgpt-skills.zip`; se conserva para los enlaces antiguos.
+**Gana la oferta**
 
-## ATS
-Lee [ATS.md](ATS.md). Ningún archivo "pasa todos los ATS"; este verifica las causas de mala lectura que publican los proveedores.
+| Skill | Qué te deja |
+|---|---|
+| [`entrevistas`](skills/entrevistas/SKILL.md) | Tus historias en formato STAR, simulacros en inglés y nota de agradecimiento |
+| [`referencias-y-verificacion`](skills/referencias-y-verificacion/SKILL.md) | Lista de referencias y tus derechos en un background check |
+| [`ofertas-y-negociacion`](skills/ofertas-y-negociacion/SKILL.md) | Comparación de ofertas y guiones para pedir más |
+| [`aceptar-y-empezar`](skills/aceptar-y-empezar/SKILL.md) | Aceptación, renuncia y plan de 30, 60 y 90 días |
+
+## Mira el resultado antes de instalar
+
+La carpeta [`ejemplo/`](ejemplo/) tiene una búsqueda completa con una candidata ficticia: su [perfil](ejemplo/01-mi-perfil.md), el [análisis de la oferta](ejemplo/04-analisis.md), el [resume en Word](ejemplo/Dana_Morales_Resume.docx), la [cover letter](ejemplo/Dana_Morales_Cover_Letter.docx), la [preparación de la entrevista](ejemplo/10-entrevista.md) y la [negociación](ejemplo/12-negociacion.md).
+
+## Por qué confiar
+
+- **Tus datos mandan.** Un script compara cifras, fechas, empresas y cargos con tu perfil. Lo que no coincide queda marcado.
+- **Tú tienes la última palabra.** JobGPT tiene la instrucción de no postular, enviar, firmar ni aceptar nada por ti.
+- **Sin promesas mágicas.** Ningún archivo "pasa todos los ATS". En [ATS.md](ATS.md) está lo que se comprueba, con la fuente de cada proveedor.
+- **Probado.** 618 pruebas automáticas, y 263 controles que se apagan uno por uno para confirmar que las pruebas detectan el fallo. El detalle, incluido lo que falta probar, está en [GUIA.md](GUIA.md).
+
+## Lo que debes saber
+
+- **Revisa cada línea antes de enviar.** Comparar texto no garantiza que un dato sea verdad. Los mensajes, historias y respuestas de formularios los revisas tú.
+- **Cuida tus datos.** No subas SSN, fecha de nacimiento, dirección exacta, datos bancarios ni contraseñas. Lo que subas lo procesa la empresa de la IA; revisa si usa tus chats para entrenar. El CSV de contactos de LinkedIn tiene datos de otras personas: no lo compartas.
+- **LinkedIn e Indeed:** el script no los extrae. Puedes pegar un aviso que encuentres ahí, o agregar a mano el conector oficial de Indeed (sin probar).
+- **Internet en claude.ai:** la búsqueda automática necesita permiso para los sitios de vacantes. En el plan gratis se usa la vía manual.
+- **Los agentes** se probaron el 29-12-2026 en Claude Code v2.1.358, en modo automático: `analista`, `redactor` y `revisor` con 2 ofertas ficticias, y `buscador` con vacantes reales. Con otros permisos, Claude Code puede pedirte más aprobaciones. Gastan más que ir una por una y el zip de `dist/` no los incluye.
+- No es asesoría legal, fiscal ni migratoria. No garantiza empleo.
+
+## Ayúdanos a que llegue a más gente
+
+Si JobGPT te sirve, o conoces a alguien que está buscando trabajo en Estados Unidos, **dale una estrella al repo**. Así lo encuentra más gente que lo necesita.
+
+¿Algo falló o falta una skill para tu profesión? [Abre un issue](https://github.com/favinzano/JobGPT-skills/issues) y cuéntalo en español o en inglés. No pegues datos personales: los issues son públicos.
+
+<details>
+<summary><b>Para quien quiera modificarlo</b></summary>
+
+Cada skill sigue la guía oficial de Anthropic: `SKILL.md` con frontmatter, `scripts/` para lo que debe salir siempre igual, `references/` que se leen solo si hacen falta y `assets/` con plantillas.
+
+Pruebas: `python3 tests/run_tests.py`, `python3 tests/validar_skills.py` y `python3 tests/anular_controles.py`. Tras cambiar una skill, `python3 tests/regenerar.py` rehace los zips y las salidas de `ejemplo/`. Las reglas del repo están en [CLAUDE.md](CLAUDE.md).
+
+La carpeta [`claude-code/`](claude-code/LEEME.md) agrega extras opcionales: una revisión automática al terminar (hook, aún sin probar dentro de Claude Code) y el mismo revisor del plugin. `zips/empezar.zip` es una copia exacta de `dist/jobgpt-skills.zip`, para los enlaces antiguos.
+
+</details>
 
 ## Licencia
-MIT.
 
-No es asesoría legal, fiscal ni migratoria. No garantiza empleo.
+[MIT](LICENSE). Creado por [Felipe Avinzano](https://felipeavinzano.com).
