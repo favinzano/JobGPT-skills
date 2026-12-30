@@ -51,16 +51,42 @@ Los agentes funcionan con el plugin de Claude Code. En otras herramientas, las s
 
 ## Instálalo
 
-**Claude Code** (un comando a la vez)
+Elige según dónde uses la IA.
+
+### En Claude, desde la web o la app de escritorio (sin terminal)
+
+1. Abre [Plugins](https://claude.ai/plugins). En algunas cuentas está en **Customize > Plugins**.
+2. Pulsa **Add**, arriba a la derecha, y elige **Add marketplace**. No uses el buscador: ahí no va a aparecer.
+3. Escribe solo esto y confirma:
+
+```
+favinzano/JobGPT-skills
+```
+
+4. Cuando aparezca **jobgpt-skills**, ábrelo y agrégalo.
+
+Para que cree archivos Word, activa "Code execution and file creation" en **Settings > Capabilities**. Si tu cuenta no muestra **Add marketplace**, descarga [`jobgpt-skills.zip`](dist/jobgpt-skills.zip) y súbelo sin descomprimir con **Add > Upload plugin**. [Ayuda oficial](https://claude.com/docs/plugins/overview).
+
+### En Claude Code (terminal)
+
+Estos comandos van dentro de Claude Code, uno a la vez. En la página web de Claude no funcionan.
+
 ```
 /plugin marketplace add favinzano/JobGPT-skills
+```
+```
 /plugin install jobgpt-skills@jobgpt-skills
 ```
 
-**Cualquier otro agente que ejecute comandos:** pégale esta frase.
+### En otro agente que ejecute comandos
+
+Pégale esta frase:
+
 ```
 Instala las skills de JobGPT siguiendo estas instrucciones: https://raw.githubusercontent.com/favinzano/JobGPT-skills/main/AGENTS.md
 ```
+
+### Para empezar
 
 Después abre una conversación nueva y escribe:
 
@@ -92,10 +118,9 @@ npx -y skills@1.13.1 add favinzano/JobGPT-skills -g -y --skill "*" -a cursor
 </details>
 
 <details>
-<summary><b>Sin terminal: Claude en la web, otros chats o el teléfono</b></summary>
+<summary><b>Otros chats o el teléfono</b></summary>
 
-- **Claude (web o app de escritorio):** activa "Code execution and file creation" en Settings > Capabilities. Luego Customize > Plugins > Add > Add marketplace > "Add from a repository", escribe `favinzano/JobGPT-skills` y agrega el plugin. [Ayuda oficial](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). Como alternativa, sube [`dist/jobgpt-skills.zip`](dist/jobgpt-skills.zip) sin descomprimir, o una por una las de [`dist/skills/`](dist/skills).
-- **Otros chats y teléfono:** pega [`prompts/para-pegar.md`](prompts/para-pegar.md), que trae el recorrido completo (no genera ni verifica archivos).
+Pega [`prompts/para-pegar.md`](prompts/para-pegar.md), que trae el recorrido completo (no genera ni verifica archivos).
 
 </details>
 
