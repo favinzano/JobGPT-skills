@@ -36,15 +36,7 @@ JobGPT parte de un perfil con tus datos reales y trabaja solo con eso. Si falta 
 
 Cuando tienes varias ofertas, JobGPT forma un equipo. Cada agente tiene una sola tarea, y tú decides dos veces: a cuáles postular y qué se envía.
 
-```mermaid
-flowchart TD
-    A["buscador<br/>encuentra vacantes"] --> B["analista<br/>uno por oferta, en paralelo"]
-    B --> C{"Tú decides<br/>a cuáles postular"}
-    C --> D["redactor<br/>resume y carta en inglés"]
-    D --> E["revisor<br/>busca datos sin respaldo"]
-    E -->|"NO LISTO"| D
-    E -->|"LISTO"| F{"Tú revisas<br/>y envías"}
-```
+<p align="center"><img src="docs/agentes.png" width="420" alt="Recorrido: el buscador encuentra vacantes, el analista estudia cada oferta en paralelo, tú decides a cuáles postular, el redactor escribe el resume y la carta en inglés y el revisor busca datos sin respaldo. Si dice NO LISTO, vuelve al redactor. Si dice LISTO, tú revisas y envías."></p>
 
 | Agente | Su trabajo |
 |---|---|
